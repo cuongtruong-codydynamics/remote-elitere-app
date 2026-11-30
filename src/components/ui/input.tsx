@@ -1,25 +1,18 @@
-import type { InputHTMLAttributes } from "react";
+import * as React from "react"
+import { cn } from "cn"
 
-interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
-  label?: string;
-  error?: string;
-}
-
-export function Input({ label, error, className = "", id, ...props }: InputProps) {
-  const inputId = id || label?.toLowerCase().replace(/\s+/g, "-");
+function Input({ className, type, ...props }: React.ComponentProps<"input">) {
   return (
-    <div className="flex flex-col gap-1.5">
-      {label ? (
-        <label htmlFor={inputId} className="text-sm font-medium text-[var(--muted)]">
-          {label}
-        </label>
-      ) : null}
-      <input
-        id={inputId}
-        className={`h-11 w-full rounded-xl border border-white/80 bg-white/55 px-3.5 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-2)] outline-none backdrop-blur-md transition-all duration-200 focus:border-[var(--accent)] focus:bg-white/75 focus:ring-2 focus:ring-[var(--accent)]/20 ${error ? "border-[var(--danger)]" : ""} ${className}`}
-        {...props}
-      />
-      {error ? <p className="text-xs text-[var(--danger)]">{error}</p> : null}
-    </div>
-  );
+    <input
+      type={type}
+      data-slot="input"
+      className={cn(
+        "h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
+        className
+      )}
+      {...props}
+    />
+  )
 }
+
+export { Input }

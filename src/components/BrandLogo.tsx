@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { cn } from "@/lib/utils";
 
 type BrandLogoProps = {
   size?: "sm" | "md" | "lg";
@@ -6,6 +7,8 @@ type BrandLogoProps = {
   tagline?: string;
   inverted?: boolean;
   className?: string;
+  /** Extra classes for the wordmark block (e.g. hide when rail collapses). */
+  wordmarkClassName?: string;
 };
 
 const sizes = {
@@ -19,14 +22,18 @@ export function BrandLogo({
   showWordmark = true,
   tagline,
   inverted = false,
-  className = "",
+  className,
+  wordmarkClassName,
 }: BrandLogoProps) {
   const s = sizes[size];
 
   return (
-    <div className={`flex items-center gap-3 ${className}`}>
+    <div className={cn("flex items-center gap-3", className)}>
       <div
-        className={`relative ${s.box} shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[0_0_0_1px_rgba(0,0,0,0.2)]`}
+        className={cn(
+          s.box,
+          "relative shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-black shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_4px_12px_rgba(1,48,63,0.3)]"
+        )}
       >
         <Image
           src="/logo-mark.png"
@@ -38,28 +45,24 @@ export function BrandLogo({
         />
       </div>
       {showWordmark ? (
-        <div className="min-w-0 text-left">
+        <div className={cn("min-w-0 text-left", wordmarkClassName)}>
           <p
-            className={`${s.name} font-semibold tracking-tight ${
-              inverted ? "text-white" : "text-[var(--foreground)]"
-            }`}
+            className={cn(
+              s.name,
+              "font-semibold tracking-tight whitespace-nowrap",
+              inverted ? "text-white" : "text-foreground"
+            )}
           >
             Remote
-            <span
-              className={
-                inverted ? "text-[var(--accent-bright)]" : "text-[var(--accent)]"
-              }
-            >
-              Elite
-            </span>
+            <span className={inverted ? "text-brand-light" : "text-brand-secondary"}>Elite</span>
           </p>
           {tagline ? (
             <p
-              className={`${s.tag} font-medium tracking-wide ${
-                inverted
-                  ? "text-[var(--accent-bright)]"
-                  : "text-[var(--muted)]"
-              }`}
+              className={cn(
+                s.tag,
+                "font-medium tracking-wide whitespace-nowrap",
+                inverted ? "text-brand-light/80" : "text-muted-foreground"
+              )}
             >
               {tagline}
             </p>
