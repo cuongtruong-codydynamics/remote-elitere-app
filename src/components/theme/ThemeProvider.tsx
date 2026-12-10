@@ -32,7 +32,7 @@ function readPreference(): ThemePreference {
   } catch {
     // storage blocked (private mode) — fall back to system
   }
-  return "system";
+  return "dark";
 }
 
 function apply(resolved: ResolvedTheme) {
